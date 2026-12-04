@@ -6,6 +6,7 @@
 > — **Ethan (TWU LLC)**
 
 [![CI](https://github.com/Ethan-da-Tech-Wizard/sovereign-lora-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Ethan-da-Tech-Wizard/sovereign-lora-lab/actions)
+[![Release: v1.0.0](https://img.shields.io/badge/release-v1.0.0-blue.svg)](https://github.com/Ethan-da-Tech-Wizard/sovereign-lora-lab/releases/tag/v1.0.0)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE)
 [![Python: 3.10--3.13](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-brightgreen.svg)](https://www.python.org/)
 [![Hardware: Consumer Edge](https://img.shields.io/badge/hardware-8GB%20VRAM%20%2F%20Apple%20Silicon-brightgreen.svg)]()
@@ -110,7 +111,7 @@ sovereign_lora_lab/
 │   ├── ADAPTER_MERGING_GUIDE.md   # Architectural foundations of adapter synthesis
 │   ├── GGUF_EXPORT_AND_QUANTIZATION.md # HF merge & llama.cpp quantization
 │   └── CONSUMER_HARDWARE_GUIDELINES.md # 8GB VRAM budgets & thermal pacing
-├── tests/                         # Hermetic standalone unit test suite (33 tests)
+├── tests/                         # Hermetic standalone unit test suite (45 tests)
 ├── pyproject.toml                 # Package configuration
 ├── requirements.txt               # Dependencies
 └── LICENSE                        # Dual Apache 2.0 / MIT license
@@ -192,9 +193,19 @@ python3 -m unittest discover -s tests -p "test_*.py"
 ```
 Output:
 ```
-Ran 33 tests in 0.035s
+Ran 45 tests in 0.223s
 OK
 ```
+
+---
+
+## Verified Real Run
+
+Genuine, unedited output captured from running the full hermetic unit test suite (`45` tests), AST dataset verification gate, and SFT LoRA `--dry-run` pipeline:
+
+<p align="center">
+  <img src="docs/assets/verified-run.png" alt="SovereignLoRA Lab — Verified Real Test & CLI Run" width="920">
+</p>
 
 ---
 
