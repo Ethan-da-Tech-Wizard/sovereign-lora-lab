@@ -27,6 +27,7 @@ import math
 import os
 import random
 import re
+import shlex
 import socket
 import subprocess
 import sys
@@ -117,7 +118,7 @@ def chosen_text(c: Union[str, dict, list]) -> str:
 # SHA-1 is used only as a short content fingerprint for drop-list matching, not for security.
 def row_hash(row: Dict[str, Any]) -> str:
     """Generate a deterministic 12-character SHA-1 hash of prompt + chosen completion."""
-    return hashlib.sha1((row["prompt"] + chosen_text(row["chosen"])).encode()).hexdigest()[:12]
+    return hashlib.sha1((row["prompt"] + chosen_text(row["chosen"])).encode(), usedforsecurity=False).hexdigest()[:12]
 
 
 def load_drops(directory: Optional[Union[str, Path]] = None, pattern: str = "drop_ids_*.json") -> Tuple[set, dict, list]:
@@ -553,7 +554,7 @@ def export_adapter_gguf(args: Any, run_fn=subprocess.run) -> int:
         "mode": "export-adapter-gguf",
         "executed": bool(args.run_conversion),
         "command": cmd,
-        "shell": " ".join(__import__("shlex").quote(c) for c in cmd),
+        "shell": " ".join(shlex.quote(c) for c in cmd),
         "adapter_dir": str(adapter),
         "adapter_exists": adapter.exists(),
         "script_exists": Path(convert_script).exists(),

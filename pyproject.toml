@@ -22,7 +22,7 @@ classifiers = [
 ]
 # Only torch is required at runtime for the core modules.
 dependencies = [
-    "torch>=2.0.0",
+    "torch>=2.6.0",
 ]
 
 # Extras: `train` adds the Hugging Face fine-tuning stack, `dev` adds the test runner.

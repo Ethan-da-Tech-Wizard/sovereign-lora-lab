@@ -111,6 +111,16 @@ class TestAutonomousDSCETrainer(unittest.TestCase):
         self.assertEqual(res["status"], "SKIPPED_MODEL_UNAVAILABLE")
         self.assertIsNone(res["model_response"])
 
+    def test_query_local_model_rejects_file_scheme(self):
+        """Security: reject non-http(s) endpoint URL schemes such as file:// to prevent SSRF / local file read."""
+        trainer = AutonomousDSCETrainer(
+            endpoint="file:///etc/passwd",
+            dpo_output_path=self.dpo_out,
+        )
+        with self.assertRaises(ValueError) as ctx:
+            trainer.query_local_model("test prompt")
+        self.assertIn("Unsupported endpoint URL scheme", str(ctx.exception))
+
 
 if __name__ == "__main__":
     unittest.main()

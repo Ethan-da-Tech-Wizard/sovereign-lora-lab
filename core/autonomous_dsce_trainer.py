@@ -24,6 +24,7 @@ import sys
 import time
 # Network access is limited to urllib against a local endpoint (default 127.0.0.1); no third-party HTTP clients.
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -249,7 +250,12 @@ class AutonomousDSCETrainer:
             "temperature": 0.1,
             "stop": ["<|im_end|>", "\n\n"],
         }
-        # Step 2: Transmit HTTP POST request using pure standard library urllib
+        # Step 2: Validate endpoint URL scheme before making any network request (blocks file://, ftp://, etc.)
+        scheme = urllib.parse.urlparse(self.endpoint).scheme
+        if scheme not in ("http", "https"):
+            raise ValueError(f"Unsupported endpoint URL scheme: {scheme!r}; only http/https allowed")
+
+        # Step 3: Transmit HTTP POST request using pure standard library urllib
         try:
             req = urllib.request.Request(
                 self.endpoint,

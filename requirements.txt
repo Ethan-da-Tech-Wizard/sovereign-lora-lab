@@ -1,6 +1,6 @@
 # Core dependencies for training & evaluation
 # Deep-learning runtime; the pure-Python helpers and tests run without it (core/sovereign_sft_lora.py never imports torch at import time).
-torch>=2.0.0
+torch>=2.6.0
 # Hugging Face model/tokenizer loading, plus peft for LoRA adapters.
 transformers>=4.40.0
 peft>=0.10.0
